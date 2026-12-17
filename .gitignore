@@ -1,0 +1,3 @@
+# Arkdata checkas aldrig in – allt i repot publiceras på kolibridocs.pages.dev
+*.json
+__pycache__/
