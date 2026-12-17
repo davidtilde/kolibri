@@ -4,7 +4,9 @@ Kolibrigruppens (SMK Göteborg AB) spelscheman, publicerade på **kolibridocs.pa
 
 - `/passet/` – Passet Vemdalen, vinter 2027
 - `/bageriet/` – Bageriet Björnrike, vinter 2027
-- `/` – startsida med länkar till schemana
+- `/info/passet/`, `/info/bageriet/`, `/info/fakturering/`, `/info/kontakt/` – information till musikerna
+  (från Google-dokumentet INFORMATION VEMDALEN; koden till nyckelboxen publiceras aldrig)
+- `/` – startsida med underrubrikerna SPELSCHEMAN och INFORMATION
 
 Alla sidor har noindex (via `_headers` och meta-tagg) så att de inte syns i sökmotorer.
 
