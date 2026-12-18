@@ -4,8 +4,8 @@ Kolibrigruppens (SMK Göteborg AB) spelscheman, publicerade på **kolibridocs.pa
 
 - `/passet/` – Passet Vemdalen, vinter 2027
 - `/bageriet/` – Bageriet Björnrike, vinter 2027
-- `/info/passet/`, `/info/bageriet/`, `/info/fakturering/`, `/info/kontakt/` – information till musikerna
-  (från Google-dokumentet INFORMATION VEMDALEN; koden till nyckelboxen publiceras aldrig)
+- `/info/passet/`, `/info/bageriet/`, `/info/fakturering/`, `/info/kontakt/` – information till musikerna,
+  byggd från Google-dokumentet INFORMATION VEMDALEN (koder och lösenord publiceras aldrig)
 - `/` – startsida med underrubrikerna SPELSCHEMAN och INFORMATION
 
 Alla sidor har noindex (via `_headers` och meta-tagg) så att de inte syns i sökmotorer.
@@ -24,7 +24,11 @@ VEMDALEN 2027 stäms den av med David/Ebba först, och arken och sidorna uppdate
    `values`) som en JSON-fil, t.ex. `bygg/vemdalen.json` (`*.json` ignoreras av git).
 2. Kör `python3 bygg/bygg.py bygg/vemdalen.json` i repots rot. Det skriver om `passet/index.html`
    och `bageriet/index.html` från arket.
-3. Läs `git diff`, committa och pusha till `main`.
+3. Informationssidorna: läs Google-dokumentet (documentId `1CQUvL5v7E6HekbCfh0uPhOs9qDQd9G7fvljvD7owiuw`)
+   med Google Docs-kopplingens read_doc, spara svaret som `bygg/info.json` och kör
+   `python3 bygg/info.py bygg/info.json`. Rader som börjar med REDIGERAT (borttagen kod/lösenord),
+   ERSÄTTNING (känd inaktuell rad) eller OKÄND SEKTION skrivs ut.
+4. Läs `git diff`, committa och pusha till `main`.
 
 Uppdragstyper som skriptet inte känner igen visas som de står i arket och ger en VARNING – lägg då till
 dem i `passet_typ`/`bageriet_typ` i `bygg/bygg.py`. Mallen för båda sidorna är `bygg/mall.html`.
