@@ -32,3 +32,8 @@ VEMDALEN 2027 stäms den av med David/Ebba först, och arken och sidorna uppdate
 
 Uppdragstyper som skriptet inte känner igen visas som de står i arket och ger en VARNING – lägg då till
 dem i `passet_typ`/`bageriet_typ` i `bygg/bygg.py`. Mallen för båda sidorna är `bygg/mall.html`.
+
+## Daglig koll av arken
+`bygg/jamfor.py` jämför två ögonblicksbilder av ett ark (BOKNINGAR 2026/2027, VEMDALEN 2027, FUNÄSDALEN 2027)
+och skriver ut nya, ändrade och borttagna rader. Ögonblicksbilderna sparas privat i Dropbox
+(/SMK Göteborg AB/Claude/Synk), aldrig i det här repot.
