@@ -4,6 +4,7 @@ Användning:
     python3 bygg/jamfor.py <typ> <namn> <förra.json> <nu.json>
 
 <typ>  = bokningar (BOKNINGAR 2026/2027, kolumn A–I) eller plats (VEMDALEN/FUNÄSDALEN, kolumn A–E)
+För bokningar listas även nya platsnamn i kolumn D (påverkar provisionssummeringarna).
 <json> = svaret från Google Sheets-kopplingens get_values (objektet med "values").
 
 Rader matchas på innehåll, inte radnummer, så infogade rader ger inte följdändringar.
@@ -80,6 +81,11 @@ def jamfor(typ, namn, forra, nu):
     print(f'== {namn}: {len(nya)} nya, {len(andrade)} ändrade, {len(borta)} borttagna rader')
     for rad in nya + andrade + borta:
         print('  ' + rad)
+    if typ == 'bokningar':
+        # En ny platsbenämning kan hamna i fel provisionsgrupp i månadssummeringarna.
+        kanda = {c[3].lower() for _, c in a if c[3]}
+        for p in sorted({c[3] for _, c in b if c[3] and c[3].lower() not in kanda}):
+            print(f'  NY PLATS i kolumn D: "{p}" – kontrollera att summeringsformlerna fångar den')
 
 
 if __name__ == '__main__':
