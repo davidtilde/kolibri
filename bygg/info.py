@@ -6,7 +6,8 @@ Användning (från repots rot):
 
 <info.json> = svaret från Google Docs-kopplingens read_doc för dokumentet (checkas aldrig in).
 
-Skydd: koder och lösenord stryks alltid (rad "REDIGERAT" skrivs ut). Kända inaktuella rader
+Skydd: koder och lösenord stryks (rad "REDIGERAT" skrivs ut), utom koder i TILLATNA_KODER som David
+uttryckligen valt att visa. Kända inaktuella rader
 ersätts enligt ERSATTNINGAR (rad "ERSÄTTNING" skrivs ut). Okända sektioner skrivs ut som "OKÄND SEKTION".
 """
 import html
@@ -118,6 +119,8 @@ def tel(num):
 TEL_RE = re.compile(r'(?<!\d)(0\d{1,3}[-–]?\s?\d{2,3}(?:[\s-]?\d{2,3}){1,3})(?!\d)')
 TID_RE = re.compile(r'(?<![\d.:])(\d{1,2}(?:[.:]\d{2})?)-(\d{1,2}(?:[.:]\d{2})?)(?![\d])')
 KOD_RE = re.compile(r'(?i)\b(?:kod|koden|portkod|kodlås|dörrkod|code|pin)\s*[:=]?\s*\d{3,8}\.?')
+# Koder som David uttryckligen valt att visa på sidorna (25/12 2026: nyckelboxen vid Passets boende i Klockargården).
+TILLATNA_KODER = {'3115'}
 LOSEN_RE = re.compile(r'(?i)\b(?:lösenord|lösen|password|wifi[- ]?lösenord)\s*[:=]\s*\S+')
 
 # Kända inaktuella rader i dokumentet: (sida, rubrik, mönster, ersättning)
@@ -189,7 +192,11 @@ def las(doc):
 # ---------------------------------------------------------------- rendering
 
 def skydda(t):
-    t2 = KOD_RE.sub('Koden får ni av Kolibrigruppen inför er vecka.', t)
+    def kod(m):
+        if re.search(r'\d+', m.group(0)).group(0) in TILLATNA_KODER:
+            return m.group(0)
+        return 'Koden får ni av Kolibrigruppen inför er vecka.'
+    t2 = KOD_RE.sub(kod, t)
     t2 = LOSEN_RE.sub('Lösenordet får ni av Kolibrigruppen.', t2)
     if t2 != t:
         meddelanden.append('REDIGERAT: en kod eller ett lösenord togs bort ur dokumentets text')
