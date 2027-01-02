@@ -65,7 +65,14 @@ def bageriet_typ(upp):
     return None
 
 
-def akt_html(mus, upp):
+# Noteringar som David lagt till för enskilda spelningar: (plats, datum som i arket) → liten rad under akten
+NOTERINGAR = {
+    ('bageriet', 'lördag 30 januari'): 'Privatgig: 2 set, 21.15–22.00 och 22.15–23.00, '
+                                      'eller 1,5 h i ett svep utan paus – stäm av på plats',
+}
+
+
+def akt_html(mus, upp, notering=''):
     m = mus.strip()
     small = ''
     if '(Passet har bokat)' in m:
@@ -76,6 +83,8 @@ def akt_html(mus, upp):
         m = m[:m.rfind('(')].strip()
     if upp.strip().lower().startswith('afterski + kväll ca'):
         small = 'Kväll ca 23.30–00.00 och 00.15–02.00'
+    if notering:
+        small = f'{small} · {notering}' if small else notering
     m = NAMN.get(m, m)
     out = html.escape(m, quote=False)
     if small:
@@ -138,7 +147,7 @@ def bygg(plats, values):
         typ, cls = t
         if cls == 'off' and not mus.strip():
             mus = 'Säsongsavslutning' if i == len(alla) - 1 else 'Ingen spelning'
-        item = (dag.capitalize(), f'{int(d)} {MON[mon]}', typ, akt_html(mus, upp), cls)
+        item = (dag.capitalize(), f'{int(d)} {MON[mon]}', typ, akt_html(mus, upp, NOTERINGAR.get((plats, datum.strip().lower()), '')), cls)
         if not veckor or veckor[-1][0] != n:
             veckor.append((n, []))
         veckor[-1][1].append(item)
